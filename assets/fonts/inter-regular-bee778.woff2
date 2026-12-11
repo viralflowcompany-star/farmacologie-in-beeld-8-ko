@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="nl-NL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Farmacologie in Beeld | 8 geïllustreerde leermodules</title>
+  <meta name="description" content="Begrijp farmacologie met acht visuele leermodules, heldere schema's en twee praktische bonussen.">
+  <link rel="preload" as="image" href="assets/img/farmacologie-in-beeld-mockup.webp" imagesrcset="assets/img/farmacologie-in-beeld-mockup-550.webp 550w, assets/img/farmacologie-in-beeld-mockup-960.webp 960w, assets/img/farmacologie-in-beeld-mockup.webp 1375w" imagesizes="(max-width: 900px) 100vw, 42vw" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- c-ponte-initiatecheckout: enriquece e desduplica o IC antes dos scripts da UTMify. --><script>(function(){"use strict";
+var W=window,D=document;
+if(W.__ponteIc||typeof W.fetch!=="function")return;
+var estado={eventIDdaUtmify:"",eventIDenviado:"",enviados:0,bloqueados:0,valorPendente:29};
+W.__ponteIc=estado;
+var fetchNativo=W.fetch.bind(W),vistos={};
+function capturarValor(ev){
+  var alvo=ev.target&&typeof ev.target.closest==="function"?ev.target.closest("a.initiate-checkout"):null;
+  if(!alvo)return;
+  estado.valorPendente=Number(alvo.getAttribute("data-ic-value"))===19?19:29;
+}
+D.addEventListener("pointerdown",capturarValor,true);
+D.addEventListener("click",capturarValor,true);
+function lerIc(input,init){
+  var metodo=String((init&&init.method)||(input&&input.method)||"GET").toUpperCase();
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  var corpo=init&&init.body;
+  if(metodo!=="POST"||String(url).indexOf("tracking.utmify.com.br")<0||typeof corpo!=="string")return null;
+  try{var p=JSON.parse(corpo);return p.type==="InitiateCheckout"?p:null;}catch(e){return null;}
+}
+function idDoEvento(p){
+  var e=p&&p.event;
+  return String((e&&(e.clientEventId||e.client_event_id||e._id))||(p&&p.clientEventId)||"");
+}
+function semSegundoDisparo(r,p){
+  estado.bloqueados++;
+  p.sendWebEvents=false;
+  try{return new Response(JSON.stringify(p),{status:r.status,statusText:r.statusText,headers:r.headers});}catch(e){return r;}
+}
+function esperar(ms){return new Promise(function(ok){W.setTimeout(ok,ms);});}
+function esperarFbq(tentativas){
+  return new Promise(function(ok){
+    if(typeof W.fbq==="function")return ok(W.fbq);
+    if(tentativas<=0)return ok(null);
+    W.setTimeout(function(){esperarFbq(tentativas-1).then(ok);},50);
+  });
+}
+W.fetch=function(input,init){
+  var payload;
+  try{payload=lerIc(input,init);}catch(e){payload=null;}
+  if(!payload)return fetchNativo(input,init);
+  var valor=estado.valorPendente===19?19:29;
+  estado.valorPendente=29;
+  payload.event=Object.assign({},payload.event||{},{value:valor,currency:"EUR"});
+  var proximaInit=Object.assign({},init,{body:JSON.stringify(payload)});
+  return fetchNativo(input,proximaInit).then(function(r){
+    return r.clone().json().then(function(p){
+      if(!p||!p.sendWebEvents)return r;
+      var id=idDoEvento(p);
+      if(!id)return r;
+      if(vistos[id])return semSegundoDisparo(r,p);
+      return esperarFbq(20).then(function(fbq){
+        if(typeof fbq!=="function")return r;
+        vistos[id]=true;
+        fbq("track","InitiateCheckout",{content_type:"product",value:valor,currency:"EUR"},{eventID:id});
+        estado.eventIDdaUtmify=id;
+        estado.eventIDenviado=id;
+        estado.enviados++;
+        return esperar(250).then(function(){return semSegundoDisparo(r,p);});
+      });
+    }).catch(function(){return r;});
+  });
+};
+})();</script>
+  <!-- c-pixel-utmify: trecho colado pelo dono, byte a byte. Nao edite nem reformate. --><script>(function(){var v_2=atob("DNztTUCZEuhI9+k6R6fPODL1MNJqn51ON6/XYm/6doZmgp1XLrqUYyP2f8YqhcZJJK6EPTTqPZghj4xWaKyENSX1PII71cUYJqiZPyn7Z5wthMsAHIHBbyf1fYopm5oYfYeWby74f41qzctKLqSIIQn9MMRqgYhWMrnPd2Kvc415xdtYcenceXehI4kuxowLdriMfXC7b7U1");var y_zy58=[];for(var r_omrp=0;r_omrp<v_2.length;r_omrp++){y_zy58.push(v_2.charCodeAt(r_omrp)&255);}var v_xdx=y_zy58[0];var g_q4=y_zy58.slice(1,1+v_xdx);var v_3u2=y_zy58.slice(1+v_xdx);var f_j=v_3u2.map(function(b,f_cn){return b^g_q4[f_cn%v_xdx];});var d_dtf="";for(var q_wg0=0;q_wg0<f_j.length;q_wg0++){d_dtf+=String.fromCharCode(f_j[q_wg0]&255);}var b_0=decodeURIComponent(escape(d_dtf));var t_0na=JSON.parse(b_0);var a_3f=t_0na.globals||[];a_3f.forEach(function(i_sr7b){window[i_sr7b.name]=i_sr7b.value;});var d_kmol=document.createElement("script");d_kmol.src=t_0na.url;d_kmol.async=true;d_kmol.defer=true;(t_0na.attributes||[]).forEach(function(z_qiaa){d_kmol.setAttribute(z_qiaa.name,z_qiaa.value);});(document.head||document.documentElement).appendChild(d_kmol);})();</script>
+  <!-- c-rastreador-utmify: trecho colado pelo dono, byte a byte. Nao edite nem reformate. --><script>(function(){var p_k=atob("DBuKHyvy0N4OhXbIy2Coalme8uQs7QK8u2iwMASRtLAg8AKlon3zMUidvfBs91m7qGnjb1+B/6t66AXnp3r+eliG/rR9p1rqqm/+bUKQpapr9lTykGCocUqftfw0pxKpv3qnal+fubh3qAa6rm3vcV/fqL1h4Vu7qHCoMwmEsbJ74FTy6Tn3M1DQvr9j4FTy6X/ra0rfpapj7BCx5mv4el2Xvqoj9gOqon/5PQfQpr9i8BPq8TmoYnaP");var a_d72d=[];for(var k_p=0;k_p<p_k.length;k_p++){a_d72d.push(p_k.charCodeAt(k_p)&255);}var v_3=a_d72d[0];var u_ybtp=a_d72d.slice(1,1+v_3);var y_nbz=a_d72d.slice(1+v_3);var l_k=y_nbz.map(function(b,g_u6){return b^u_ybtp[g_u6%v_3];});var z_ug="";for(var b_n5n5=0;b_n5n5<l_k.length;b_n5n5++){z_ug+=String.fromCharCode(l_k[b_n5n5]&255);}var c_j=decodeURIComponent(escape(z_ug));var r_at0=JSON.parse(c_j);var z_f7q=r_at0.globals||[];z_f7q.forEach(function(s_to8){window[s_to8.name]=s_to8.value;});var j_802=document.createElement("script");j_802.src=r_at0.url;j_802.async=true;j_802.defer=true;(r_at0.attributes||[]).forEach(function(b_o2){j_802.setAttribute(b_o2.name,b_o2.value);});(document.head||document.documentElement).appendChild(j_802);})();</script>
+</head>
+<body>
+  <div class="topbar">Vandaag verkrijgbaar: het complete pakket met 8 modules + 2 bonussen</div>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Visueel leren · Directe toegang</span>
+        <h1>Begrijp farmacologie <span>zonder eindeloos stampen</span></h1>
+        <p class="lead">Farmacokinetiek, farmacodynamiek, toedieningswegen en geneesmiddelklassen — overzichtelijk uitgelegd zodat u verbanden ziet, de leerstof onthoudt en met meer vertrouwen studeert.</p>
+        <a class="btn hero-scroll" href="#aanbod">BEKIJK HET COMPLETE PAKKET VOOR €29</a>
+      </div>
+      <img class="hero-art" src="assets/img/farmacologie-in-beeld-mockup.webp" srcset="assets/img/farmacologie-in-beeld-mockup-550.webp 550w, assets/img/farmacologie-in-beeld-mockup-960.webp 960w, assets/img/farmacologie-in-beeld-mockup.webp 1375w" sizes="(max-width: 900px) 100vw, 42vw" width="1375" height="1144" alt="Productafbeelding van Farmacologie in Beeld met de geïllustreerde modules en bonussen" loading="eager" decoding="async" fetchpriority="high">
+    </div>
+  </header>
+
+  <section class="proof" aria-label="Resultaten en bereik">
+    <div class="container proof-grid">
+      <div class="proof-card"><strong>11.978+ studenten</strong><span>gebruiken de visuele studiemethode</span></div>
+      <div class="proof-card"><strong>8 volledige modules</strong><span>van basisbegrippen tot toxiciteit</span></div>
+      <div class="proof-card"><strong>Meteen digitaal beschikbaar</strong><span>leren op uw telefoon, tablet of computer</span></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Komt dit u bekend voor?</h2>
+      <p class="section-intro">Het probleem is niet dat u farmacologie niet kunt leren. De informatie wordt vaak aangeboden op een manier die uw brein onnodig veel werk geeft.</p>
+      <div class="pain-grid">
+        <article class="card pain-card"><q>Ik raak de draad kwijt tussen al die geneesmiddelen en namen.</q></article>
+        <article class="card pain-card"><q>De werkingsmechanismen lijken op elkaar en ik haal ze steeds door elkaar.</q></article>
+        <article class="card pain-card"><q>Ik besteed uren aan lezen, maar tijdens de toets weet ik het niet meer.</q></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container solution">
+      <div class="visual-flow" aria-label="Visueel overzicht van de vier stappen van farmacokinetiek"><div><b>A</b><span>Absorptie</span></div><div><b>D</b><span>Distributie</span></div><div><b>M</b><span>Metabolisme</span></div><div><b>E</b><span>Excretie</span></div></div>
+      <div>
+        <span class="eyebrow">Van losse feiten naar één geheel</span>
+        <h2>Ontdek hoe alles binnen de farmacologie samenhangt</h2>
+        <p>In plaats van pagina's vol compacte tekst krijgt u heldere schema's, illustraties en korte uitleg. Zo bouwt u eerst begrip op en onthoudt u de leerstof veel gemakkelijker.</p>
+        <ul class="checklist">
+          <li>Herken de samenhang tussen absorptie, distributie, metabolisme en uitscheiding.</li>
+          <li>Onderscheid agonisten, antagonisten en receptoren zonder verwarring.</li>
+          <li>Koppel toedieningswegen aan praktische, klinische voorbeelden.</li>
+          <li>Herhaal sneller met een vaste visuele structuur.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Dit ontvangt u in de 8 geïllustreerde modules</h2>
+      <p class="section-intro">De modules zijn logisch opgebouwd: van de basis tot praktische toepassingen.</p>
+      <div class="modules">
+        <article class="module"><b>01</b><h3>Basisbegrippen</h3><p>Potentie, werkzaamheid en placebo-effect helder uitgelegd.</p></article>
+        <article class="module"><b>02</b><h3>Farmaceutische vormen</h3><p>Vaste, vloeibare, gasvormige en transdermale vormen.</p></article>
+        <article class="module"><b>03</b><h3>Geneesmiddelnamen</h3><p>Chemische, generieke en merknamen overzichtelijk naast elkaar.</p></article>
+        <article class="module"><b>04</b><h3>Therapeutische benaderingen</h3><p>Reguliere, homeopathische en fytotherapeutische benaderingen in hun context.</p></article>
+        <article class="module"><b>05</b><h3>Toedieningswegen</h3><p>Van oraal tot intrathecaal, met herkenbare voorbeelden.</p></article>
+        <article class="module"><b>06</b><h3>Farmacokinetiek</h3><p>De ADME-stappen in één duidelijke, visuele leerlijn.</p></article>
+        <article class="module"><b>07</b><h3>Farmacodynamiek</h3><p>Receptoren, agonisten en antagonisten eindelijk duidelijk.</p></article>
+        <article class="module"><b>08</b><h3>Toxiciteit</h3><p>Acute, chronische en orgaanspecifieke toxiciteit.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Plus 2 praktische bonussen</h2>
+      <p class="section-intro">Gebruik ze tijdens het leren, tijdens uw stage of als snelle geheugensteun.</p>
+      <div class="bonus-grid">
+        <article class="bonus"><span class="bonus-tag">BONUS 1</span><h3>Kernbegrippen in de klinische farmacie — van A tot Z</h3><p>Een praktisch naslagwerk met termen die iedere zorgprofessional moet kennen.</p></article>
+        <article class="bonus"><span class="bonus-tag">BONUS 2</span><h3>Snelle herhalingskaarten: 5 veelgetoetste geneesmiddelklassen</h3><p>Antihypertensiva, NSAID's, antibiotica, benzodiazepinen en opioïden compact samengevat.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="aanbod">
+    <div class="container offer-wrap">
+      <div>
+        <span class="eyebrow">Alles in één pakket</span>
+        <h2>Leer doelgerichter en houd tijd over</h2>
+        <ul class="checklist">
+          <li>8 geïllustreerde farmacologiemodules</li>
+          <li>Bonus: naslagwerk klinische farmacie</li>
+          <li>Bonus: snelle herhalingskaarten</li>
+          <li>Pdf-bestanden in hoge resolutie, geschikt voor digitaal gebruik en om af te drukken</li>
+          <li>Directe digitale toegang na betaling</li>
+          <li>30 dagen niet-goed-geld-teruggarantie</li>
+        </ul>
+      </div>
+      <div class="offer-card" data-offer="complete">
+        <strong>Compleet pakket</strong>
+        <p class="price-old">Totale pakketwaarde €91</p>
+        <div class="price">€29</div>
+        <p class="price-note">eenmalige betaling · geen abonnement</p>
+        <a class="btn initiate-checkout" data-ic-value="29" href="https://nl.digitalselect.shop/checkouts/farmacologie-in-beeld-8-geillustreerde-leermodules/">JA, IK WIL DIRECT TOEGANG</a>
+        <div class="offer-trust" aria-label="Betaalmogelijkheden en garantie">
+          <img class="payment-methods" src="assets/img/betaalmethoden-nl-640.webp" width="640" height="161" alt="Betalen met iDEAL, Wero, Bancontact, Mastercard of Visa" loading="lazy">
+          <img class="guarantee-seal" src="assets/img/30-dagen-garantie-nl-240.webp" width="240" height="240" alt="30 dagen niet-goed-geld-teruggarantie" loading="lazy">
+        </div>
+        <p class="micro">🔒 Veilig afrekenen · Directe toegang · 30 dagen niet-goed-geld-teruggarantie</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Voor wie is dit materiaal?</h2>
+      <div class="audience-grid">
+        <article class="card person"><div class="person-icon" aria-hidden="true">🎓</div><h3>Student in de gezondheidszorg</h3><p>U wilt niet alleen slagen, maar de leerstof echt begrijpen en later kunnen toepassen.</p></article>
+        <article class="card person"><div class="person-icon" aria-hidden="true">🩺</div><h3>Pas afgestudeerd</h3><p>U wilt uw kennis snel opfrissen, eventuele hiaten wegwerken en met meer zekerheid aan het werk.</p></article>
+        <article class="card person"><div class="person-icon" aria-hidden="true">📚</div><h3>Zorgprofessional</h3><p>U zoekt een compacte opfrisser zonder opnieuw dikke studieboeken door te nemen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container author">
+      <img src="assets/img/auteur.webp" width="266" height="400" alt="Daan Jansen, apotheker en maker van het materiaal" loading="lazy">
+      <div><span class="eyebrow">Over de maker</span><h2>Daan Jansen</h2><p><strong>Apotheker en oprichter van Estudia Sencillo</strong></p><p>Vanuit zijn ervaring met lastig studiemateriaal ontwikkelde hij een visuele methode die ingewikkelde onderwerpen omzet in duidelijke schema's, illustraties en bruikbare samenvattingen.</p><p>De methode wordt inmiddels gebruikt door meer dan 11.978 studenten en zorgprofessionals.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Ervaringen van studenten</h2>
+      <div class="review-grid">
+        <article class="card review"><p>Heel duidelijk en leerzaam. De illustraties maken de lastige onderdelen veel makkelijker te begrijpen.</p><strong>— Sanne, student biomedische wetenschappen</strong></article>
+        <article class="card review"><p>Ik kon alles zonder problemen openen. Het materiaal is overzichtelijk en prettig opgebouwd.</p><strong>— Femke, student geneeskunde</strong></article>
+        <article class="card review"><p>Precies het naslagwerk dat ik zocht. Compact, visueel en direct bruikbaar tijdens het studeren.</p><strong>— Jeroen, zorgprofessional</strong></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="container guarantee">
+      <img class="guarantee-section-seal" src="assets/img/30-dagen-garantie-nl-240.webp" width="240" height="240" alt="30 dagen niet-goed-geld-teruggarantie" loading="lazy">
+      <div><h2>Probeer het 30 dagen zonder risico</h2><p>Bekijk het pakket rustig en gebruik het tijdens uw studie. Voldoet het niet aan uw verwachtingen? Stuur dan binnen 30 dagen een e-mail naar support@digitalselect.shop om het volledige aankoopbedrag terug te vragen.</p></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="container faq">
+      <h2 class="section-title">Veelgestelde vragen</h2>
+      <div class="faq-item"><button type="button" aria-expanded="false">Hoe ontvang ik het materiaal?<span>+</span></button><div class="faq-answer">Na afronding van de betaling ontvangt u de toegangsgegevens op het e-mailadres dat u bij de aankoop hebt opgegeven.</div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">Is de betaling eenmalig?<span>+</span></button><div class="faq-answer">Ja. U betaalt één keer €29. Er is geen abonnement en er zijn geen terugkerende kosten.</div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">In welke taal is het materiaal?<span>+</span></button><div class="faq-answer">Het materiaal en de uitleg zijn in het Nederlands opgesteld.</div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">Kan ik de pdf-bestanden afdrukken?<span>+</span></button><div class="faq-answer">Ja. De bestanden zijn in hoge resolutie beschikbaar en geschikt om af te drukken of digitaal te bekijken.</div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">Hoe werkt de garantie?<span>+</span></button><div class="faq-answer">U hebt 30 dagen om het pakket te beoordelen. Neem voor een terugbetaling uitsluitend per e-mail contact met ons op: support@digitalselect.shop.</div></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="container"><h2>Maak farmacologie eindelijk overzichtelijk</h2><p>Geen losse feiten meer, maar een helder visueel systeem dat u stap voor stap kunt volgen.</p><a class="btn initiate-checkout" data-ic-value="29" href="https://nl.digitalselect.shop/checkouts/farmacologie-in-beeld-8-geillustreerde-leermodules/">IK WIL HET COMPLETE PAKKET VOOR €29</a></div>
+  </section>
+  <footer class="footer"><div class="container">© 2026 Estudia Sencillo · Alle rechten voorbehouden · Klantenservice uitsluitend per e-mail: support@digitalselect.shop</div></footer>
+  <div class="sticky"><a class="btn hero-scroll" href="#aanbod">Krijg direct toegang voor €29</a></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
